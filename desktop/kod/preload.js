@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron'); const n = { win32: 'Windowsdator', darwin: 'Mac', linux: 'Linuxdator' }[process.platform] || 'Dator';
+contextBridge.exposeInMainWorld('KojanDesk', { version: Number((process.argv.find(a => a.startsWith('--kojan=')) || '').slice(8)) || 0, device: n + ', programmet', badge: x => ipcRenderer.send('badge', x), show: () => ipcRenderer.send('show'), ...(location.protocol === 'file:' ? { server: s => ipcRenderer.invoke('server', String(s)), current: () => ipcRenderer.invoke('current') } : {}) });

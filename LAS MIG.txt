@@ -1,0 +1,16 @@
+KOJAN 1.1 – kom igång
+
+1. Lägg mappen "kojan" på webbservern, till exempel så att den nås på https://dinsida.se/kojan/
+   Den behöver PHP 7.4 eller nyare med pdo_sqlite, https och skrivrättigheter i mappen.
+2. Öppna adressen i webbläsaren direkt efter uppladdningen och skapa familjen. Den första som gör det blir admin.
+3. Gå till Mer > Admin > Lägg till och skapa resten av familjen. Var och en får en egen QR-kod.
+4. Rikta telefonens kamera mot koden. Sidan som öppnas hämtar Androidappen och loggar in.
+5. I appen: Inställningar > Notiser > Tillåt i bakgrunden, så kommer meddelandena direkt.
+
+UPPDATERA
+Kojan uppdaterar sig själv, både på servern, i telefonerna och på datorerna.
+Under Mer > Admin > Uppdateringar kan du söka direkt, installera från fil eller stänga av det.
+Rör inte config.php eller mappen som börjar med "data_". Där ligger allt innehåll.
+
+SÄKERHETSKOPIA
+Kopiera config.php och hela data_-mappen. Bara databasen kan också hämtas under Admin.

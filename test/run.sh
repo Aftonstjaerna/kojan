@@ -1,0 +1,2 @@
+cd /tmp/t; pkill -f localhost:8123; sleep .3; rm -rf srv; cp -r /home/claude/kojan/server srv; (cd srv && PHP_CLI_SERVER_WORKERS=16 nohup php -d log_errors=1 -d upload_max_filesize=8M -d post_max_size=8M -S localhost:8123 >/tmp/t/php.log 2>&1 &); sleep .8
+python3 api_test.py | grep -v ^OK; timeout 200 python3 ui.py 2>&1 | tail -${1:-14}; grep -iE "php (warn|fatal|notice|deprec|parse)|Kojan:" php.log | sort | uniq -c | head

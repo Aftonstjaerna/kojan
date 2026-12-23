@@ -1,0 +1,9 @@
+<IfModule mod_mime.c>
+AddType application/vnd.android.package-archive .apk
+AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

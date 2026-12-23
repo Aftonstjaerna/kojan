@@ -1,0 +1,2 @@
+const s = document.getElementById('s'), m = document.getElementById('m'); if (location.search.includes('fel')) m.textContent = 'Kojan svarar inte just nu. Kontrollera internet och försök igen.';
+KojanDesk.current().then(v => s.value = v); document.querySelector('form').onsubmit = async e => { e.preventDefault(); m.textContent = 'Letar efter kojan …'; if (!await KojanDesk.server(s.value)) m.textContent = 'Hittade ingen koja på den adressen.'; };
