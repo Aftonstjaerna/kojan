@@ -1,8 +1,8 @@
 <?php
 // Kojan – gemensamma funktioner. Kräver PHP 7.4+ med pdo_sqlite.
 error_reporting(E_ALL); ini_set('display_errors', '0');
-const VERSION = '1.1.0';
-const BUILD = 2;
+const VERSION = '1.1.1';
+const BUILD = 3;
 define('BASE', __DIR__);
 
 function fail($code, $msg) { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); echo json_encode(['error' => $msg], JSON_UNESCAPED_UNICODE); exit; }

@@ -1,5 +1,5 @@
 // Gör att Kojan öppnas direkt och fungerar utan täckning.
-const V = 'app-28235f8d', IMG = 'bilder-1', CORE = ['./', 'app.js?v=28235f8d', 'app.css?v=28235f8d', 'fonts.css?v=28235f8d', 'icon-192.png'];
+const V = 'app-515c8851', IMG = 'bilder-1', CORE = ['./', 'app.js?v=515c8851', 'app.css?v=515c8851', 'fonts.css?v=515c8851', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== IMG).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l[0] ? (l[0].focus(), l[0].navigate(e.notification.data)) : self.clients.openWindow('./' + e.notification.data))); });

@@ -10,7 +10,7 @@ public class SyncService extends Service {
         try { cb = new ConnectivityManager.NetworkCallback() { @Override public void onAvailable(Network n) { poke(); } };
             ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).registerNetworkCallback(new NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), cb); } catch (Throwable e) { K.log(e); cb = null; }
     }
-    private void front() { try { startForeground(1, K.builder(this, "bg").setContentTitle("Kojan är ansluten").setContentText("Så kommer meddelanden fram direkt").setOngoing(true).setShowWhen(false).setContentIntent(K.open(this, "#/hem")).build()); } catch (Throwable e) { K.log(e); } }
+    private void front() { try { startForeground(1, K.builder(this, "bg").setContentTitle("Kojan är ansluten").setContentText("Meddelanden kommer fram direkt").setOngoing(true).setShowWhen(false).setContentIntent(K.open(this, "#/hem")).build()); } catch (Throwable e) { K.log(e); } }
     @Override public int onStartCommand(Intent i, int f, int id) {
         front(); if (t == null || !t.isAlive()) { stop = false; t = new Thread("kojan-synk") { @Override public void run() { loop(); } }; t.start(); } else poke(); return START_STICKY;
     }

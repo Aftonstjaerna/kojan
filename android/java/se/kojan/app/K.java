@@ -3,7 +3,7 @@ import android.app.*; import android.content.*; import android.graphics.Color; i
 import java.io.*; import java.net.*; import java.nio.charset.Charset; import java.util.*; import org.json.*;
 /** Gemensamma hjälpfunktioner: inställningar, nätverk, notiser och larm. */
 final class K {
-    static final int VERSION = 2; static final Charset U8 = Charset.forName("UTF-8");
+    static final int VERSION = 3; static final Charset U8 = Charset.forName("UTF-8");
     static final int IMMUT = 1 << 26, MUT = 1 << 25;
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("kojan", 0); }
     static String server(Context c) { return sp(c).getString("server", null); }
